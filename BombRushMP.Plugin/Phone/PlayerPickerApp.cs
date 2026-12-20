@@ -71,14 +71,14 @@ namespace BombRushMP.Plugin.Phone
                 ScrollView.AddButton(everyoneButton);
             }
 
-            var players = clientController.Players.OrderBy(x => MPUtility.GetPlayerDisplayName(x.Value.ClientState)).ToDictionary(x => x.Key, x => x.Value);
+            var players = clientController.Players.OrderBy(x => MPUtility.GetPlayerDisplayName(x.Value.ClientState, false)).ToDictionary(x => x.Key, x => x.Value);
 
             foreach (var player in players)
             {
                 if (!AllowMyself)
                     if (player.Value.ClientId == clientController.LocalID) continue;
                 if (!PlayerFilter(player.Value.ClientId)) continue;
-                var button = PhoneUIUtility.CreateSimpleButton(MPUtility.GetPlayerDisplayName(player.Value.ClientState));
+                var button = PhoneUIUtility.CreateSimpleButton(MPUtility.GetPlayerDisplayName(player.Value.ClientState, false));
                 button.Label.spriteAsset = MPAssets.Instance.Sprites;
                 button.OnConfirm += () =>
                 {

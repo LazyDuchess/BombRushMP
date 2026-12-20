@@ -21,6 +21,7 @@ public class AppMultiplayerSettings : CustomApp
     private SimplePhoneButton _themeButton;
     private SimplePhoneButton _nameButton;
     private SimplePhoneButton _crewNameButton;
+    private SimplePhoneButton _chatBadgesButton;
     private const int DescriptionStatusPriority = 0;
     private const float DescriptionStatusTime = 0.5f;
     private Dictionary<PhoneButton, string> _buttonDescriptions = new();
@@ -78,6 +79,21 @@ public class AppMultiplayerSettings : CustomApp
         _minimapButton.Label.text = $"Minimap = {(MPSettings.Instance.ShowMinimap ? "ON" : "OFF")}";
         _chatButton.Label.text = $"Chat = {(MPSettings.Instance.ShowChat ? "ON" : "OFF")}";
         _ragdollButton.Label.text = $"Ragdoll = {(MPSettings.Instance.RagdollOnHit ? "ON" : "OFF")}";
+
+        var chatBadgesStr = "Chat Badges = ";
+        switch (MPSettings.Instance.ChatBadgeDisplayMode)
+        {
+            case MPSettings.BadgeDisplayModes.Full:
+                chatBadgesStr += "Full";
+                break;
+            case MPSettings.BadgeDisplayModes.Compact:
+                chatBadgesStr += "Compact";
+                break;
+            case MPSettings.BadgeDisplayModes.None:
+                chatBadgesStr += "None";
+                break;
+        }
+        _chatBadgesButton.Label.text = chatBadgesStr;
     }
 
     private void UpdateDescriptions()
@@ -189,6 +205,7 @@ public class AppMultiplayerSettings : CustomApp
         ScrollView.AddButton(button);
         SetButtonDescription(button, "Activate ragdoll when hit in-game.");
         _ragdollButton = button;
+
         button = PhoneUIUtility.CreateSimpleButton("Theme");
         button.OnConfirm += () =>
         {
@@ -196,6 +213,28 @@ public class AppMultiplayerSettings : CustomApp
         };
         ScrollView.AddButton(button);
         _themeButton = button;
+
+        button = PhoneUIUtility.CreateSimpleButton("Chat Badges");
+        button.OnConfirm += () =>
+        {
+            switch (MPSettings.Instance.ChatBadgeDisplayMode)
+            {
+                case MPSettings.BadgeDisplayModes.Full:
+                    MPSettings.Instance.ChatBadgeDisplayMode = MPSettings.BadgeDisplayModes.Compact;
+                    break;
+                case MPSettings.BadgeDisplayModes.Compact:
+                    MPSettings.Instance.ChatBadgeDisplayMode = MPSettings.BadgeDisplayModes.None;
+                    break;
+                case MPSettings.BadgeDisplayModes.None:
+                    MPSettings.Instance.ChatBadgeDisplayMode = MPSettings.BadgeDisplayModes.Full;
+                    break;
+            }
+            UpdateLabels();
+        };
+        ScrollView.AddButton(button);
+        _chatBadgesButton = button;
+        SetButtonDescription(button, "How player badges are displayed in chat.");
+
         UpdateLabels();
         UpdateDescriptions();
     }

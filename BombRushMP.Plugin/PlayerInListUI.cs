@@ -67,7 +67,7 @@ namespace BombRushMP.Plugin
         {
             var clientController = ClientController.Instance;
             _player = player;
-            var nameText = MPUtility.GetPlayerDisplayName(player.ClientState);
+            var nameText = MPUtility.GetPlayerDisplayName(player.ClientState, false);
             var user = clientController.GetLocalUser();
             
             if (player.ClientState != null && player.ClientState.ServerInvisible)

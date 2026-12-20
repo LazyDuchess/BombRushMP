@@ -109,7 +109,7 @@ namespace BombRushMP.Plugin
             if (!_clientController.ClientLobbyManager.Lobbies.TryGetValue(player.LobbyId, out var lobby)) return;
             _lobby = lobby;
 
-            var playername = MPUtility.GetPlayerDisplayName(_clientController.Players[player.Id].ClientState);
+            var playername = MPUtility.GetPlayerDisplayName(_clientController.Players[player.Id].ClientState, false);
 
             if (lobby.LobbyState.HostId == player.Id)
             {

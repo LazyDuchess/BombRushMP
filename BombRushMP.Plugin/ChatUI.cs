@@ -106,7 +106,7 @@ namespace BombRushMP.Plugin
                     var invitee = invitePacket.InviteeId;
                     var lobby = invitePacket.LobbyId;
                     if (invitee != clientController.LocalID) return;
-                    var inviterName = MPUtility.GetPlayerDisplayName(clientController.Players[inviter].ClientState);
+                    var inviterName = MPUtility.GetPlayerDisplayName(clientController.Players[inviter].ClientState, true);
                     var gamemodeName = clientController.ClientLobbyManager.GetLobbyName(lobby);
 
                     var inviteMessage = ClientConstants.LobbyInviteMessage;
@@ -122,6 +122,7 @@ namespace BombRushMP.Plugin
 
         private void HandleServerMessage(ServerChat serverMessage)
         {
+            serverMessage.Badges = MPUtility.FilterBadgesToPreferences(serverMessage.Badges);
             var mpSettings = MPSettings.Instance;
             var text = serverMessage.Message;
             if (serverMessage.MessageType == ChatMessageTypes.ClearChat)

@@ -900,7 +900,7 @@ namespace BombRushMP.Plugin
 
             CreateNameplateIfNecessary();
 
-            var name = MPUtility.GetPlayerDisplayName(ClientState);
+            var name = MPUtility.GetPlayerDisplayName(ClientState, false);
             if (ClientState.ServerInvisible)
                 name = $"[INVIS] {name}";
 

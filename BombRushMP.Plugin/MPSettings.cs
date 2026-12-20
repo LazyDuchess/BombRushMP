@@ -804,6 +804,26 @@ namespace BombRushMP.Plugin
             }
         }
 
+        public enum BadgeDisplayModes
+        {
+            Full,
+            Compact,
+            None
+        }
+
+        public BadgeDisplayModes ChatBadgeDisplayMode
+        {
+            get
+            {
+                return _chatBadgeDisplayMode.Value;
+            }
+            set
+            {
+                _chatBadgeDisplayMode.Value = value;
+            }
+        }
+
+        private ConfigEntry<BadgeDisplayModes> _chatBadgeDisplayMode;
         private ConfigEntry<ReflectionQualities> _reflectionQuality;
         private ConfigEntry<bool> _playerAudioEnabled;
         private ConfigEntry<bool> _playerDopplerEnabled;
@@ -909,6 +929,7 @@ namespace BombRushMP.Plugin
                 File.Create(authFilePath);
             else
                 _authKey = TMPFilter.Sanitize(File.ReadAllText(authFilePath));
+            _chatBadgeDisplayMode = configFile.Bind(ChatSettings, "Badge Display Mode", BadgeDisplayModes.Full, "How to display badges in chat. Full shows all badges, Compact shows max 2 (1 Badge per player, Star and badge for staff), None shows only staff stars.");
             _reflectionQuality = configFile.Bind(Settings, "Reflection Quality", ReflectionQualities.High, "Quality of reflections on reflective surfaces.");
             _playerName = configFile.Bind(General, "Player Name", DefaultName, "Your player name.");
             _playerName.SettingChanged += (sender, args) =>

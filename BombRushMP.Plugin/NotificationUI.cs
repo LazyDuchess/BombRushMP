@@ -119,7 +119,7 @@ namespace BombRushMP.Plugin
             _gamemodeLabel.text = notification.LobbyName;
             if (notification.HostPlayer != null)
             {
-                _hostLabel.text = MPUtility.GetPlayerDisplayName(notification.HostPlayer);
+                _hostLabel.text = MPUtility.GetPlayerDisplayName(notification.HostPlayer, false);
             }
             _playerCountLabel.text = notification.LobbyPlayers.ToString();
         }

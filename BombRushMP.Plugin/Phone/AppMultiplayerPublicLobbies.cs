@@ -35,7 +35,7 @@ public class AppMultiplayerPublicLobbies : CustomApp
         {
             if (lobbyManager.CurrentLobby != null && lobbyManager.CurrentLobby.LobbyState.Id == lobby.Key) continue;
             if (!lobby.Value.LobbyState.Challenge) continue;
-            var buttonName = $"({lobby.Value.LobbyState.Players.Count}) {lobbyManager.GetLobbyName(lobby.Key)} - {MPUtility.GetPlayerDisplayName(clientController.Players[lobby.Value.LobbyState.HostId].ClientState)}";
+            var buttonName = $"({lobby.Value.LobbyState.Players.Count}) {lobbyManager.GetLobbyName(lobby.Key)} - {MPUtility.GetPlayerDisplayName(clientController.Players[lobby.Value.LobbyState.HostId].ClientState, false)}";
             if (lobby.Value.LobbyState.InGame)
             {
                 buttonName += " (In Progress)";

@@ -219,7 +219,33 @@ namespace BombRushMP.Plugin
             return name;
         }
 
-        public static string GetPlayerDisplayName(ClientState clientState)
+        public static int[] FilterBadgesToPreferences(int[] badges)
+        {
+            if (MPSettings.Instance.ChatBadgeDisplayMode == MPSettings.BadgeDisplayModes.Full)
+                return badges;
+            var newBadges = new List<int>();
+            var oldBadges = badges.Reverse();
+            foreach(var badge in oldBadges)
+            {
+                if (badge == 0)
+                {
+                    newBadges.Add(0);
+                }
+                else
+                {
+                    if (MPSettings.Instance.ChatBadgeDisplayMode == MPSettings.BadgeDisplayModes.None) break;
+                    if (MPSettings.Instance.ChatBadgeDisplayMode == MPSettings.BadgeDisplayModes.Compact)
+                    {
+                        newBadges.Add(badge);
+                        break;
+                    }
+                }
+            }
+            newBadges.Reverse();
+            return newBadges.ToArray();
+        }
+
+        public static string GetPlayerDisplayName(ClientState clientState, bool forChat)
         {
             var name = clientState.Name;
             name = GetPlayerDisplayName(name);
@@ -230,7 +256,10 @@ namespace BombRushMP.Plugin
             }
             if (clientState.ShowBadges)
             {
-                foreach (var badge in user.Badges)
+                var badges = user.Badges;
+                if (forChat)
+                    badges = FilterBadgesToPreferences(user.Badges);
+                foreach (var badge in badges)
                 {
                     name = $"<sprite={badge}> {name}";
                 }

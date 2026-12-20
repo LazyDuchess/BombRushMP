@@ -537,7 +537,7 @@ namespace BombRushMP.Plugin
                 case GenericEvents.Death:
                     if (player.ClientState == null) break;
                     if (!MPSettings.Instance.DeathMessages) break;
-                    ChatUI.Instance.AddMessage(string.Format(ClientConstants.DeathMessage, MPUtility.GetPlayerDisplayName(player.ClientState)));
+                    ChatUI.Instance.AddMessage(string.Format(ClientConstants.DeathMessage, MPUtility.GetPlayerDisplayName(player.ClientState, true)));
                     break;
 
                 case GenericEvents.Land:
