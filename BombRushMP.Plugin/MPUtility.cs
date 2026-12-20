@@ -463,7 +463,7 @@ namespace BombRushMP.Plugin
 
         public static bool IsChristmas()
         {
-            return false;
+            return true;
         }
 
         public static void PingInMap(GameObject go, float duration)
