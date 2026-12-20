@@ -26,7 +26,7 @@ namespace BombRushMP.Mono.Runtime
             base.Play();
             _saidYes = true;
             SetCamera(_camera);
-            var askDialogue = new CustomDialogue(string.Empty, "Start Event Course?");
+            var askDialogue = new CustomDialogue(string.Empty, "Go To Minecraft?");
             askDialogue.EndSequenceOnFinish = true;
             askDialogue.OnDialogueBegin += () => {
                 RequestYesNoPrompt();

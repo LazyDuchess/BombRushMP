@@ -444,9 +444,10 @@ namespace BombRushMP.Plugin
 
         public static void Revive()
         {
-            if (MinecraftPlayer.Instance != null)
+            var playerComp = PlayerComponent.GetLocal();
+            if (playerComp.Ragdoll.Active)
             {
-                MinecraftPlayer.Instance.Kill();
+                playerComp.Ragdoll.StopRagdoll();
             }
             var deathSequence = DeathSequenceController.Instance;
             if (deathSequence != null)
@@ -468,6 +469,10 @@ namespace BombRushMP.Plugin
             player.motor.SetKinematic(false);
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
+            if (MinecraftPlayer.Instance != null)
+            {
+                MinecraftPlayer.Instance.Kill();
+            }
         }
 
         public static PublicToilet GetCurrentToilet()
