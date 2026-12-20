@@ -1,3 +1,7 @@
+## 1.10.0
+- Fix holiday hideout stuff being missing.
+- Added a config to reduce how many player badges are displayed in the chat UI to reduce clutter.
+
 ## 1.9.0
 - Enabled holidays.
 - Updated badges and emojis.
