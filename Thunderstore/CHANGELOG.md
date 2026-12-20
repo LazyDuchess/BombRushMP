@@ -1,3 +1,7 @@
+## 1.9.0
+- Enabled holidays.
+- Updated badges and emojis.
+
 ## 1.8.0
 - Invisible players are now visible to moderators.
 - Custom packets can now be sent globally across stages. Contributed by @AbsentmindedGCN
